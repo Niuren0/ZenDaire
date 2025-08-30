@@ -1,0 +1,32 @@
+items:
+  totem:
+    type: TOTEM_OF_UNDYING
+    amount: 1
+    price: 100
+    item-name: "&6Özel Totem"
+    item-lore:
+      - "&7Bu özel bir totem"
+    gui-name: "&6➤ Totem"
+    gui-slot: 12
+    gui-lore:
+      - ""
+      - "&7▪ Fiyat: &e%price%"
+      - "&7▪ Miktar: &e%amount%"
+      - ""
+      - "&eAlmak için tıkla!"
+
+  goldenaxe:
+    type: GOLDEN_AXE
+    amount: 1
+    price: 100
+    durability: 1
+    enchants:
+      - SHARPNESS:5
+    gui-name: "&6➤ Altın Balta"
+    gui-slot: 13
+    gui-lore:
+      - ""
+      - "&7▪ Fiyat: &e%price%"
+      - "&7▪ Miktar: &e%amount%"
+      - ""
+      - "&eAlmak için tıkla!"

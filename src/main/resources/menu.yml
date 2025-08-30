@@ -1,0 +1,131 @@
+gui:
+  arena-select:
+    title: '&aArena Seç'
+    size: 54
+    arena-slots:
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+    filler:
+      slots:
+        - 9
+        - 17
+        - 18
+        - 26
+        - 27
+        - 35
+      type: ORANGE_STAINED_GLASS_PANE
+      name: ' '
+    available-arenas:
+      type: LIME_DYE
+      name: '&a%arena%'
+      amount: '%zendaire_arena_world_online_Daire-1%'
+      lore:
+        - ''
+        - '&7Oyuncular: &e%players%/%max_players%'
+        - '&7Durum: &e%phase%'
+        - ''
+        - '&aTıkla ve arenaya git'
+        - ''
+    started-arenas:
+      type: YELLOW_DYE
+      name: '&e%arena%'
+      amount: '%zendaire_arena_world_online_Daire-1%'
+      lore:
+        - ''
+        - '&7Oyuncular: &e%players%/%max_players%'
+        - '&7Durum: &e%phase%'
+        - ''
+        - '&aTıkla ve arenaya git'
+        - ''
+    creating-arenas:
+      type: RED_DYE
+      name: '&cDaire %number%'
+      amount: 1
+      lore:
+        - ''
+        - '&7Durum: &eHazırlanıyor...'
+        - ''
+    available-arenas-info:
+      slot: 48
+      type: LIME_DYE
+      name: '&aYeşil shulker''lar katılabilir arenalar.'
+      lore:
+        - ''
+    started-arenas-info:
+      slot: 49
+      type: YELLOW_DYE
+      name: '&cSarı shulker''lar başlamış arenalar.'
+      lore:
+        - ''
+    creating-arenas-info:
+      slot: 50
+      type: RED_DYE
+      name: '&eKırmızı shulker''lar hazırlanan arenalar.'
+      lore:
+        - ''
+  shop:
+    title: '&8✦ &e&lZen Marketi &8✦'
+    size: 45
+    filler:
+      slots: []
+      type: GRAY_STAINED_GLASS_PANE
+      name: ' '
+    shop-item:
+      name: '%item%'
+  support:
+    size: 54
+    title: '&8➤ &eDestek Marketi'
+    filler:
+      type: GRAY_STAINED_GLASS_PANE
+      name: ' '
+      slots:
+        - 0
+        - 1
+    # ... diğer dolgu slotları
+    target-info-slot: 4
+    target-info-lore:
+      - ''
+      - '&7▪ Destek verilen oyuncu: &e%player%'
+      - ''
+
+  team-select:
+    size: 9
+    title: '&aTakım Seç'
+    filler:
+      type: GRAY_STAINED_GLASS_PANE
+      name: ' '
+      slots: []
+    team-select-item:
+      type: BARREL
+      name: "&aTakım Seç"
+      lore:
+        - ''
+        - "&7Takım seçmek için tıkla!"
+    team-item:
+      name: "&a%team%"
+      lore:
+        - ""
+        - "&e%current%&7/&a%max%"
+        - ""
+        - "&f%players%"
+        - ""
+        - "&7Takıma katılmak için tıkla."
+        - ""

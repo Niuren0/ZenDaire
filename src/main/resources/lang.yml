@@ -1,0 +1,89 @@
+prefix: "&x&F&F&6&C&3&5Z&x&F&B&7&F&3&Be&x&F&6&9&1&4&1n&x&F&2&A&4&4&7i&x&E&D&B&7&4&Dt&x&E&9&C&9&5&3M&x&E&4&D&C&5&9C &8»"
+
+arena:
+  arena-not-found: "%prefix% &cArena bulunamadı."
+  arena-already-started: "%prefix% &cArena zaten başlatıldı."
+  arena-switch-error: "%prefix% &cBaşka bir arenaya geçmek için mevcut oyununuzdan ayrılmalısınız."
+  arena-full: "%prefix% &cArena dolu."
+  already-in-arena: "%prefix% &cZaten bir arenadasınız."
+  arena-leave: "%prefix% &aArenadan ayrıldınız."
+  no-available-arena: "%prefix% &cKullanılabilir arena yok."
+  arena-force-start: "%prefix% &a%arena% &ezorla başlatıldı."
+  arena-force-end: "%prefix% &a%arena% &ezorla bitirildi."
+  invalid-arena-world: "&%prefix% &cHedef arenanın dünyası bulunamadı!"
+  arena-no-players: "%prefix% &cArenada oyuncu olmadığı için oyun başlatılamıyor!"
+  not-enough-player: "%prefix% &cYeterli oyuncu olmadığı için geri sayım durduruldu!"
+  not-in-arena: "%prefix% &cŞuan bir arenada değilsin!"
+
+team:
+  team-not-found: "%prefix% &cTakım bulunamadı."
+  already-in-this-team: "%prefix% &cZaten bu takımdasınız."
+  team-full: "%prefix% &cBu takım dolu."
+  team-switch: "%prefix% &aTakım değiştirdin! Artık %team% &atakımındasın!"
+  team-join: "%prefix% &a%team% &etakımına katıldın."
+  team-unbalanced: "%prefix% &cŞuan bu takıma katılamazsın."
+  team-chat-disabled: "%prefix% &cTakım sohbeti kapatıldı."
+  team-chat-enabled: "%prefix% &aTakım sohbeti açıldı."
+  not-in-team: "%prefix% &cŞuan bir takımda değilsin!"
+  team-chat-format: "&7[%team% &6Takım Sohbeti&7] &8» &d%message%"
+
+eliminated:
+  eliminated: "%prefix% &cElendin."
+  eliminated-step-on-wrong-block: "%prefix% &a%player% &7hatalı bloğa bastığı için elendi!"
+  eliminated-kicked-to-wrong-block: "%prefix% &a%player% &c%attacker% &7tarafından hatalı bloğa atıldı!"
+  eliminated-death: "%prefix% &c%victim% &7, &a%attacker% &7tarafından katledildi, kalan oyuncu %players%!"
+
+admin:
+  reload-success: "%prefix% &aZendaire başarıyla yeniden yüklendi."
+
+game:
+  selecting-random-player: "%prefix% &aHer takımdan rastgele bir oyuncu seçiliyor..."
+  player-win-message: "%prefix% &a%player% kazandı!"
+  countdown-actionbar: "%prefix% &aOyun &e%countdown% &asaniye sonra başlayacak!"
+
+market:
+  shop-disabled: "%prefix% &cMarket şu anda kullanılamıyor!"
+  not-enough-money: "%prefix% &cYeterli paran yok! Gereken: &e%price% &c(Bakiye: &e%balance%&c)"
+  inventory-full-item-dropped: "%prefix% &eEnvanterin dolu olduğu için item yere düştü!"
+  item-bought: "%prefix% &a%item% &ebaşarıyla &a%price% &ekarşılığında satın alındı!"
+
+support:
+  not-enough-money-support: "%prefix% &cDestek için yeterli paran yok! Gereken: &e%price% &c(Bakiye: &e%balance%&c)"
+  target-player-offline: "%prefix% &cDestek vermek istediğin oyuncu çevrimiçi değil!"
+  target-not-in-same-arena: "%prefix% &cDestek vermek istediğin oyuncu ile aynı arenada olmalısın!"
+  support-item-dropped: "%prefix% &a%supporter% &esize destek oldu fakat envanteriniz dolu olduğu için item yere düşürüldü!"
+  support-item-dropped-sender: "%prefix% &e%target% adlı oyuncunun envanteri dolu olduğu için destek itemi yere düşürüldü!"
+  support-item-received: "%prefix% &a%supporter% &esize &a%item% &eile destek oldu!"
+  support-item-sent: "%prefix% &e%target% adlı oyuncuya &a%item% &eile &a%price% &ekarşılığında destek oldunuz!"
+  support-usage: "%prefix% &cKullanım: /destek <oyuncu>"
+  cannot-support-self: "%prefix% &cKendine destek veremezsin!"
+  target-not-in-arena: "&%prefix% c%player% bir arenada değil!"
+  target-player-not-found: "%prefix% &c%player% adlı oyuncu bulunamadı!"
+
+spectator-distance-limit: "%prefix% &cDaire alanından çok uzaklaştın!"
+only-players: "%prefix% &cBu komutu sadece oyuncular kullanabilir!"
+timeout: "%prefix% &cBu komutu kullanmak için biraz beklemelisin!"
+
+special-items:
+  effect-given: "&%prefix% &a%duration% saniyelik &d%effect% %amplifier% &aefekti aktif!"
+
+phase-change:
+  title: "&aTur Değişti!"
+  subtitle: "&e%phase%"
+
+countdown-starting:
+  title: "&a%countdown%"
+  subtitle: "&7saniye içinde oyun başlıyor!"
+
+game-started:
+  title: "&aOyun Başladı!"
+  subtitle: "%phase%"
+
+player-selected:
+  title: "&eOyuncu Seçildi!"
+  subtitle: "&a%player%"
+
+new-game:
+  text:
+    - "&aYeni oyuna katılmak için tıkla!"
+  click-command: "/join"

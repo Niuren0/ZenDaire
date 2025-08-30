@@ -1,0 +1,1330 @@
+debug: true
+
+# PLACEHOLDERS
+# %zendaire_arena_name%
+# %zendaire_arena_phase%
+# %zendaire_arena_players%
+# %zendaire_arena_maxPlayers%
+# %zendaire_arena_team%
+# %zendaire_arena_teamPlayers%
+# %zendaire_arena_teamMaxPlayers%
+# %zendaire_arena_world_online%
+# %zendaire_arena_&k%
+
+# Team Unbalance Bypass Permission
+# zendaire.bypass.team
+
+phase-duration:
+  phase-loot: 60
+  phase-1: 120
+  phase-2: 120
+  phase-3: 120
+  phase-final: 300
+
+phase-name:
+  loot-phase: "Ganimet Turu"
+  phase-one: "Tur 1"
+  phase-two: "Tur 2"
+  phase-three: "Tur 3"
+  phase-final: "Final Turu"
+  no-phase: ""
+
+# https://helpch.at/docs/1.21.4/org/bukkit/Sound.html
+sounds:
+  phase-change:
+    loot-phase: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    phase-one: "ENTITY_PLAYER_LEVELUP"
+    phase-two: "ENTITY_PLAYER_LEVELUP"
+    phase-three: "ENTITY_PLAYER_LEVELUP"
+    phase-final: "ENTITY_ENDER_DRAGON_GROWL"
+  win: "UI_TOAST_CHALLENGE_COMPLETE"
+
+jump-pad:
+  enabled: true
+  material: light_weighted_pressure_plate
+  world: world
+  sound: ENTITY_FIREWORK_ROCKET_LAUNCH
+  particle: CLOUD
+  forward-power: 1.5
+  upward-power: 1.0
+
+block-events:
+  place:
+    min-y: 69
+    max-y: 76
+  interact:
+    min-y: 69
+    max-y: 76
+  break:
+    min-y: 69
+    max-y: 76
+    blacklist-name:
+      - COBWEB
+    blacklist-type: # ie. LIME_CONCRETE
+      - CONCRETE
+      - WOOL
+      - SHULKER_BOX
+
+spectator-distance-limit: 50
+
+shulker-colors:
+  phase-loot: SHULKER_BOX
+  phase-1: WHITE_SHULKER_BOX
+  phase-2: YELLOW_SHULKER_BOX
+  phase-3: LIGHT_BLUE_SHULKER_BOX
+  phase-final: RED_SHULKER_BOX
+
+shulker-duration: 40
+starting-duration: 30
+
+player-duration:
+  # Toplam tur süresi 60 saniye ise
+  # İlk playeri 55. saniyede bırakır
+  # Diğer playerleri 50. saniyede bırakır
+  first-player: 5
+  all-players: 15
+
+team-select-schematic: daire-tkm
+
+support-price-multiplier: 2
+
+lobby-spawn:
+  world: world
+  x: 0.5
+  y: 60
+  z: 1.5
+  yaw: 180
+  pitch: 0
+
+player-win-commands:
+  - group: default
+    commands:
+      - kazanma give %player% 1
+      - zen give %player% 30
+      - puan give %player% 10
+
+player-eliminate-commands: []
+
+#Variables
+# %attacker% | %victim%
+player-kill-commands:
+  - group: default
+    commands:
+      - ölme give %victim% 1
+      - öldürme give %attacker% 1
+
+special-items:
+  speed2:
+    material: WHITE_CANDLE
+    effect: SPEED
+    duration: 5
+    amplifier: 1
+    name: Hız 2
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+
+  strength2:
+    material: RED_CANDLE
+    effect: STRENGTH
+    duration: 5
+    amplifier: 1
+    name: Güç 2
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+
+  jump2:
+    material: LIGHT_BLUE_CANDLE
+    effect: JUMP_BOOST
+    duration: 5
+    amplifier: 1
+    name: Zıplama Desteği 2
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+
+#Phases
+# LOOT_PHASE, PHASE_ONE, PHASE_TWO, PHASE_THREE, FINAL_PHASE
+loots:
+  LOOT_PHASE:
+    olta:
+      type: FISHING_ROD
+      amount: 1
+      chance: 5
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+      durability: 1
+
+    jump2:
+      type: LIGHT_BLUE_CANDLE
+      amount: 1
+      chance: 5
+      name: §bZıplama Desteği II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&bZıplama Desteği II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    speed2:
+      type: WHITE_CANDLE
+      amount: 1
+      chance: 5
+      name: §fHız II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&fHız II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    strength2:
+      type: RED_CANDLE
+      amount: 1
+      chance: 5
+      name: §cGüç II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&cGüç II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+
+    oak_log4:
+      type: OAK_LOG
+      amount: 4
+      chance: 20
+    oak_log2:
+      type: OAK_LOG
+      amount: 2
+      chance: 40
+    birch_log4:
+      type: BIRCH_LOG
+      amount: 4
+      chance: 20
+    birch_log2:
+      type: BIRCH_LOG
+      amount: 2
+      chance: 40
+
+    oak_planks12:
+      type: OAK_PLANKS
+      amount: 12
+      chance: 20
+    oak_planks8:
+      type: OAK_PLANKS
+      amount: 8
+      chance: 40
+    birch_planks12:
+      type: BIRCH_PLANKS
+      amount: 12
+      chance: 20
+    birch_planks8:
+      type: BIRCH_PLANKS
+      amount: 8
+      chance: 40
+
+    cobblestone4:
+      type: COBBLESTONE
+      amount: 4
+      chance: 50
+    cobblestone2:
+      type: COBBLESTONE
+      amount: 2
+      chance: 80
+
+    cooked_beef:
+      type: COOKED_BEED
+      amount: 8
+      chance: 60
+    cooked_mutton:
+      type: COOKED_MUTTON
+      amount: 8
+      chance: 60
+
+    leather2:
+      type: LEATHER
+      amount: 2
+      chance: 60
+    leather4:
+      type: LEATHER
+      amount: 4
+      chance: 50
+    leather8:
+      type: LEATHER
+      amount: 8
+      chance: 30
+
+    leather_helmet:
+      type: LEATHER_HELMET
+      amount: 1
+      chance: 40
+    chainmail_helmet:
+      type: CHANMAIL_HELMET
+      amount: 1
+      chance: 30
+    leather_leggings:
+      type: LEATHER_LEGGINGS
+      amount: 1
+      chance: 40
+    chainmail_leggings:
+      type: CHANMAIL_LEGGINGS
+      amount: 1
+      chance: 30
+    leather_boots:
+      type: LEATHER_BOOTS
+      amount: 1
+      chance: 40
+    chainmail_boots:
+      type: CHANMAIL_BOOT
+      amount: 1
+      chance: 30
+    leather_chestplate:
+      type: LEATHER_CHESTPLATE
+      amount: 1
+      chance: 30
+
+    stone_sword:
+      type: STONE_SWORD
+      amount: 1
+      chance: 40
+    stone_pickaxe:
+      type: STONE_PICKAXE
+      amount: 1
+      chance: 60
+    stone_axe:
+      type: STONE_AXE
+      amount: 1
+      chance: 60
+    bow:
+      type: BOW
+      amount: 1
+      chance: 40
+    arrow1:
+      type: ARROW
+      amount: 1
+      chance: 90
+    arrow2:
+      type: ARROW
+      amount: 2
+      chance: 80
+    flint_and_steel:
+      type: FLINT_AND_STEEL
+      amount: 1
+      chance: 30
+      durability: 3
+
+    iron_ingot1:
+      type: IRON_INGOT
+      amount: 1
+      chance: 80
+    iron_ingot2:
+      type: IRON_INGOT
+      amount: 2
+      chance: 50
+    golden_ingot1:
+      type: GOLDEN_INGOT
+      amount: 1
+      chance: 80
+    golden_ingot2:
+      type: GOLDEN_INGOT
+      amount: 2
+      chance: 50
+
+    snowball2:
+      type: SNOWBALL
+      amount: 2
+      chance: 50
+      name: §f☁ Alan Silgisi
+      lore:
+        - ''
+        - '§7Ne senin, ne onun.'
+        - '§7Soğukkanlı çözüm.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    snowball4:
+      type: SNOWBALL
+      amount: 4
+      chance: 40
+      name: §f☁ Alan Silgisi
+      lore:
+        - ''
+        - '§7Ne senin, ne onun.'
+        - '§7Soğukkanlı çözüm.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    snowball8:
+      type: SNOWBALL
+      amount: 8
+      chance: 20
+      name: §f☁ Alan Silgisi
+      lore:
+        - ''
+        - '§7Ne senin, ne onun.'
+        - '§7Soğukkanlı çözüm.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+
+    egg2:
+      type: EGG
+      amount: 2
+      chance: 40
+      name: §x§F§A§8§0§3§3✦ Renk Topu
+      lore:
+        - ''
+        - '§7Bu yumurta boyacıdan kaçtı!'
+        - '§7At ve bölge senin renginle övünsün.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+
+  PHASE_ONE:
+    olta:
+      type: FISHING_ROD
+      amount: 1
+      chance: 5
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+      durability: 1
+
+    jump2:
+      type: LIGHT_BLUE_CANDLE
+      amount: 1
+      chance: 5
+      name: §bZıplama Desteği II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&bZıplama Desteği II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    speed2:
+      type: WHITE_CANDLE
+      amount: 1
+      chance: 5
+      name: §cHız II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&eHız II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    strength2:
+      type: RED_CANDLE
+      amount: 1
+      chance: 5
+      name: §9Güç II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&cGüç II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+
+    oak_log4:
+      type: OAK_LOG
+      amount: 4
+      chance: 20
+    oak_log2:
+      type: OAK_LOG
+      amount: 2
+      chance: 40
+    birch_log4:
+      type: BIRCH_LOG
+      amount: 4
+      chance: 20
+    birch_log2:
+      type: BIRCH_LOG
+      amount: 2
+      chance: 40
+
+    oak_planks12:
+      type: OAK_PLANKS
+      amount: 12
+      chance: 20
+    oak_planks8:
+      type: OAK_PLANKS
+      amount: 8
+      chance: 40
+    birch_planks12:
+      type: BIRCH_PLANKS
+      amount: 12
+      chance: 20
+    birch_planks8:
+      type: BIRCH_PLANKS
+      amount: 8
+      chance: 40
+
+    cobblestone4:
+      type: COBBLESTONE
+      amount: 4
+      chance: 60
+    cobblestone2:
+      type: COBBLESTONE
+      amount: 2
+      chance: 80
+
+    cooked_beef:
+      type: COOKED_BEED
+      amount: 6
+      chance: 60
+    cooked_mutton:
+      type: COOKED_MUTTON
+      amount: 8
+      chance: 60
+
+    chainmail_helmet:
+      type: CHANMAIL_HELMET
+      amount: 1
+      chance: 60
+    chainmail_chestplate:
+      type: CHANMAIL_CHESTPLATE
+      amount: 1
+      chance: 40
+    chainmail_leggings:
+      type: CHANMAIL_LEGGINGS
+      amount: 1
+      chance: 60
+    chainmail_boots:
+      type: CHANMAIL_BOOT
+      amount: 1
+      chance: 60
+    iron_helmet:
+      type: IRON_HELMET
+      amount: 1
+      chance: 40
+    iron_chestplate:
+      type: IRON_CHESTPLATE
+      amount: 1
+      chance: 20
+    iron_leggings:
+      type: IRON_LEGGINGS
+      amount: 1
+      chance: 40
+    iron_boots:
+      type: IRON_BOOT
+      amount: 1
+      chance: 40
+
+    iron_sword:
+      type: IRON_SWORD
+      amount: 1
+      chance: 40
+    iron_pickaxe:
+      type: IRON_PICKAXE
+      amount: 1
+      chance: 50
+    iron_axe:
+      type: IRON_AXE
+      amount: 1
+      chance: 50
+    bow:
+      type: BOW
+      amount: 1
+      chance: 60
+    arrow4:
+      type: ARROW
+      amount: 4
+      chance: 70
+    arrow8:
+      type: ARROW
+      amount: 8
+      chance: 50
+    arrow16:
+      type: ARROW
+      amount: 16
+      chance: 40
+    shield:
+      type: SHIELD
+      amount: 1
+      chance: 50
+
+    diamond2:
+      type: DIAMOND
+      amount: 2
+      chance: 40
+    diamond4:
+      type: DIAMOND
+      amount: 4
+      chance: 30
+    iron_ingot4:
+      type: IRON_INGOT
+      amount: 4
+      chance: 80
+    iron_ingot8:
+      type: IRON_INGOT
+      amount: 8
+      chance: 50
+
+    snowball4:
+      type: SNOWBALL
+      amount: 4
+      chance: 50
+      name: §f☁ Alan Silgisi
+      lore:
+        - ''
+        - '§7Ne senin, ne onun.'
+        - '§7Soğukkanlı çözüm.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    snowball8:
+      type: SNOWBALL
+      amount: 8
+      chance: 40
+      name: §f☁ Alan Silgisi
+      lore:
+        - ''
+        - '§7Ne senin, ne onun.'
+        - '§7Soğukkanlı çözüm.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+
+    egg4:
+      type: EGG
+      amount: 4
+      chance: 40
+      name: §x§F§A§8§0§3§3✦ Renk Topu
+      lore:
+        - ''
+        - '§7Bu yumurta boyacıdan kaçtı!'
+        - '§7At ve bölge senin renginle övünsün.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+
+  PHASE_TWO:
+    olta:
+      type: FISHING_ROD
+      amount: 1
+      chance: 8
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+      durability: 1
+
+    jump2:
+      type: LIGHT_BLUE_CANDLE
+      amount: 1
+      chance: 5
+      name: §bZıplama Desteği II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&bZıplama Desteği II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    speed2:
+      type: WHITE_CANDLE
+      amount: 1
+      chance: 5
+      name: §cHız II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&eHız II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    strength2:
+      type: RED_CANDLE
+      amount: 1
+      chance: 5
+      name: §9Güç II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&cGüç II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+
+    oak_log4:
+      type: OAK_LOG
+      amount: 4
+      chance: 30
+    oak_log8:
+      type: OAK_LOG
+      amount: 8
+      chance: 15
+    birch_log4:
+      type: BIRCH_LOG
+      amount: 4
+      chance: 30
+    birch_log8:
+      type: BIRCH_LOG
+      amount: 8
+      chance: 15
+
+    oak_planks12:
+      type: OAK_PLANKS
+      amount: 12
+      chance: 30
+    oak_planks16:
+      type: OAK_PLANKS
+      amount: 16
+      chance: 15
+    birch_planks12:
+      type: BIRCH_PLANKS
+      amount: 12
+      chance: 30
+    birch_planks16:
+      type: BIRCH_PLANKS
+      amount: 16
+      chance: 15
+
+    cobblestone8:
+      type: COBBLESTONE
+      amount: 8
+      chance: 50
+    cobblestone4:
+      type: COBBLESTONE
+      amount: 4
+      chance: 80
+
+    golden_apple:
+      type: GOLDEN_APPLE
+      amount: 1
+      chance: 40
+    golden_carrot:
+      type: GOLDEN_CARROT
+      amount: 1
+      chance: 70
+    cooked_beef:
+      type: COOKED_BEED
+      amount: 12
+      chance: 60
+    cooked_mutton:
+      type: COOKED_MUTTON
+      amount: 16
+      chance: 60
+
+    diamond_helmet:
+      type: DIAMOND_HELMET
+      amount: 1
+      chance: 30
+    diamond_chestplate:
+      type: DIAMOND_CHESTPLATE
+      amount: 1
+      chance: 10
+    diamond_leggings:
+      type: DIAMOND_LEGGINGS
+      amount: 1
+      chance: 20
+    diamond_boots:
+      type: DIAMOND_BOOT
+      amount: 1
+      chance: 30
+
+    iron_sword:
+      type: IRON_SWORD
+      amount: 1
+      chance: 40
+    iron_axe:
+      type: IRON_AXE
+      amount: 1
+      chance: 50
+    diamond_sword:
+      type: IRON_SWORD
+      amount: 1
+      chance: 40
+    diamond_axe:
+      type: IRON_AXE
+      amount: 1
+      chance: 50
+    bow:
+      type: BOW
+      amount: 1
+      chance: 60
+    arrow4:
+      type: ARROW
+      amount: 4
+      chance: 70
+    arrow8:
+      type: ARROW
+      amount: 8
+      chance: 50
+    arrow16:
+      type: ARROW
+      amount: 16
+      chance: 40
+    shield:
+      type: SHIELD
+      amount: 1
+      chance: 60
+
+    diamond2:
+      type: DIAMOND
+      amount: 2
+      chance: 40
+    diamond4:
+      type: DIAMOND
+      amount: 4
+      chance: 30
+    iron_ingot4:
+      type: IRON_INGOT
+      amount: 4
+      chance: 80
+    iron_ingot8:
+      type: IRON_INGOT
+      amount: 8
+      chance: 50
+
+    snowball8:
+      type: SNOWBALL
+      amount: 8
+      chance: 60
+      name: §f☁ Alan Silgisi
+      lore:
+        - ''
+        - '§7Ne senin, ne onun.'
+        - '§7Soğukkanlı çözüm.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    snowball16:
+      type: SNOWBALL
+      amount: 16
+      chance: 40
+      name: §f☁ Alan Silgisi
+      lore:
+        - ''
+        - '§7Ne senin, ne onun.'
+        - '§7Soğukkanlı çözüm.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+
+    egg4:
+      type: EGG
+      amount: 4
+      chance: 60
+      name: §x§F§A§8§0§3§3✦ Renk Topu
+      lore:
+        - ''
+        - '§7Bu yumurta boyacıdan kaçtı!'
+        - '§7At ve bölge senin renginle övünsün.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+
+  PHASE_THREE:
+    olta:
+      type: FISHING_ROD
+      amount: 1
+      chance: 10
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+      durability: 1
+
+    jump2:
+      type: LIGHT_BLUE_CANDLE
+      amount: 1
+      chance: 5
+      name: §bZıplama Desteği II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&bZıplama Desteği II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    speed2:
+      type: WHITE_CANDLE
+      amount: 1
+      chance: 5
+      name: §cHız II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&eHız II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    strength2:
+      type: RED_CANDLE
+      amount: 1
+      chance: 5
+      name: §9Güç II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&cGüç II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+
+    oak_log12:
+      type: OAK_LOG
+      amount: 12
+      chance: 30
+    oak_log16:
+      type: OAK_LOG
+      amount: 16
+      chance: 15
+    birch_log12:
+      type: BIRCH_LOG
+      amount: 12
+      chance: 30
+    birch_log16:
+      type: BIRCH_LOG
+      amount: 16
+      chance: 15
+
+    oak_planks24:
+      type: OAK_PLANKS
+      amount: 24
+      chance: 30
+    oak_planks16:
+      type: OAK_PLANKS
+      amount: 16
+      chance: 15
+    birch_planks24:
+      type: BIRCH_PLANKS
+      amount: 24
+      chance: 30
+    birch_planks16:
+      type: BIRCH_PLANKS
+      amount: 16
+      chance: 15
+
+    cobblestone8:
+      type: COBBLESTONE
+      amount: 8
+      chance: 30
+    cobblestone4:
+      type: COBBLESTONE
+      amount: 4
+      chance: 50
+
+    golden_apple:
+      type: GOLDEN_APPLE
+      amount: 1
+      chance: 60
+    golden_apple2:
+      type: GOLDEN_APPLE
+      amount: 2
+      chance: 40
+    golden_carrot2:
+      type: GOLDEN_CARROT
+      amount: 2
+      chance: 80
+    golden_carrot4:
+      type: GOLDEN_CARROT
+      amount: 4
+      chance: 60
+    cooked_beef:
+      type: COOKED_BEED
+      amount: 12
+      chance: 60
+    cooked_mutton:
+      type: COOKED_MUTTON
+      amount: 16
+      chance: 60
+
+    diamond_helmet:
+      type: DIAMOND_HELMET
+      amount: 1
+      chance: 20
+    diamond_chestplate:
+      type: DIAMOND_CHESTPLATE
+      amount: 1
+      chance: 10
+    diamond_leggings:
+      type: DIAMOND_LEGGINGS
+      amount: 1
+      chance: 20
+    diamond_boots:
+      type: DIAMOND_BOOT
+      amount: 1
+      chance: 20
+
+    diamond_sword:
+      type: DIAMOND_SWORD
+      amount: 1
+      chance: 50
+    diamond_axe:
+      type: DIAMOND_AXE
+      amount: 1
+      chance: 60
+    bow:
+      type: BOW
+      amount: 1
+      chance: 60
+    arrow8:
+      type: ARROW
+      amount: 8
+      chance: 50
+    arrow16:
+      type: ARROW
+      amount: 16
+      chance: 40
+    shield:
+      type: SHIELD
+      amount: 1
+      chance: 80
+
+    diamond2:
+      type: DIAMOND
+      amount: 2
+      chance: 50
+    diamond4:
+      type: DIAMOND
+      amount: 4
+      chance: 35
+    gold_ingot2:
+      type: GOLD_INGOT
+      amount: 2
+      chance: 40
+    gold_ingot4:
+      type: GOLD_INGOT
+      amount: 4
+      chance: 30
+    netherite_scrap:
+      type: NETHERITE_SCRAP
+      amount: 1
+      chance: 50
+    netherite_scrap2:
+      type: NETHERITE_SCRAP
+      amount: 2
+      chance: 40
+
+    totem:
+      type: TOTEM_OF_UNDYING
+      amount: 1
+      chance: 40
+
+    xp_bottle4:
+      type: EXPERIENCE_BOTTLE
+      amount: 4
+      chance: 60
+    xp_bottle8:
+      type: EXPERIENCE_BOTTLE
+      amount: 8
+      chance: 40
+    xp_bottle12:
+      type: EXPERIENCE_BOTTLE
+      amount: 4
+      chance: 20
+    xp_bottle16:
+      type: EXPERIENCE_BOTTLE
+      amount: 8
+      chance: 10
+
+    snowball8:
+      type: SNOWBALL
+      amount: 8
+      chance: 60
+      name: §f☁ Alan Silgisi
+      lore:
+        - ''
+        - '§7Ne senin, ne onun.'
+        - '§7Soğukkanlı çözüm.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    snowball16:
+      type: SNOWBALL
+      amount: 16
+      chance: 40
+      name: §f☁ Alan Silgisi
+      lore:
+        - ''
+        - '§7Ne senin, ne onun.'
+        - '§7Soğukkanlı çözüm.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+
+    egg4:
+      type: EGG
+      amount: 4
+      chance: 60
+      name: §x§F§A§8§0§3§3✦ Renk Topu
+      lore:
+        - ''
+        - '§7Bu yumurta boyacıdan kaçtı!'
+        - '§7At ve bölge senin renginle övünsün.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+
+  FINAL_PHASE:
+    olta:
+      type: FISHING_ROD
+      amount: 1
+      chance: 10
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+      durability: 1
+
+    jump2:
+      type: LIGHT_BLUE_CANDLE
+      amount: 1
+      chance: 5
+      name: §bZıplama Desteği II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&bZıplama Desteği II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    speed2:
+      type: WHITE_CANDLE
+      amount: 1
+      chance: 5
+      name: §cHız II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&eHız II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    strength2:
+      type: RED_CANDLE
+      amount: 1
+      chance: 5
+      name: §9Güç II Charm'ı
+      lore:
+        - ''
+        - '&7Sağ tıklayarak kullanılır.'
+        - '&cGüç II &7etkisi verir.'
+        - '&cTek kullanımlıktır.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+
+    oak_log12:
+      type: OAK_LOG
+      amount: 12
+      chance: 30
+    oak_log16:
+      type: OAK_LOG
+      amount: 16
+      chance: 15
+    birch_log12:
+      type: BIRCH_LOG
+      amount: 12
+      chance: 30
+    birch_log16:
+      type: BIRCH_LOG
+      amount: 16
+      chance: 15
+
+    oak_planks24:
+      type: OAK_PLANKS
+      amount: 24
+      chance: 30
+    oak_planks16:
+      type: OAK_PLANKS
+      amount: 16
+      chance: 15
+    birch_planks24:
+      type: BIRCH_PLANKS
+      amount: 24
+      chance: 30
+    birch_planks16:
+      type: BIRCH_PLANKS
+      amount: 16
+      chance: 15
+
+    cobblestone8:
+      type: COBBLESTONE
+      amount: 8
+      chance: 60
+    cobblestone4:
+      type: COBBLESTONE
+      amount: 4
+      chance: 80
+
+    golden_apple:
+      type: GOLDEN_APPLE
+      amount: 1
+      chance: 60
+    golden_apple2:
+      type: GOLDEN_APPLE
+      amount: 2
+      chance: 40
+    golden_carrot2:
+      type: GOLDEN_CARROT
+      amount: 2
+      chance: 80
+    golden_carrot4:
+      type: GOLDEN_CARROT
+      amount: 4
+      chance: 60
+    cooked_beef:
+      type: COOKED_BEED
+      amount: 12
+      chance: 60
+    cooked_mutton:
+      type: 16
+      amount: 8
+      chance: 60
+
+    diamond_helmet:
+      type: DIAMOND_HELMET
+      amount: 1
+      chance: 20
+    diamond_chestplate:
+      type: DIAMOND_CHESTPLATE
+      amount: 1
+      chance: 10
+    diamond_leggings:
+      type: DIAMOND_LEGGINGS
+      amount: 1
+      chance: 20
+    diamond_boots:
+      type: DIAMOND_BOOT
+      amount: 1
+      chance: 20
+
+    diamond_sword:
+      type: DIAMOND_SWORD
+      amount: 1
+      chance: 50
+    diamond_axe:
+      type: DIAMOND_AXE
+      amount: 1
+      chance: 60
+    bow:
+      type: BOW
+      amount: 1
+      chance: 60
+    arrow8:
+      type: ARROW
+      amount: 8
+      chance: 50
+    arrow16:
+      type: ARROW
+      amount: 16
+      chance: 40
+    shield:
+      type: SHIELD
+      amount: 1
+      chance: 80
+
+    sav1:
+      type: STICK
+      amount: 1
+      chance: 20
+      name: §bSavurma I Çubuğu
+      enchants:
+        KNOCKBACK: 0
+    sav2:
+      type: BLAZE_ROD
+      amount: 1
+      chance: 10
+      name: §6Savurma II Çubuğu
+      enchants:
+        KNOCKBACK: 1
+
+    diamond2:
+      type: DIAMOND
+      amount: 2
+      chance: 50
+    diamond4:
+      type: DIAMOND
+      amount: 4
+      chance: 35
+    gold_ingot2:
+      type: GOLD_INGOT
+      amount: 2
+      chance: 40
+    gold_ingot4:
+      type: GOLD_INGOT
+      amount: 4
+      chance: 30
+    netherite_scrap:
+      type: NETHERITE_SCRAP
+      amount: 1
+      chance: 50
+    netherite_scrap2:
+      type: NETHERITE_SCRAP
+      amount: 2
+      chance: 40
+
+    totem:
+      type: TOTEM_OF_UNDYING
+      amount: 1
+      chance: 40
+
+    xp_bottle4:
+      type: EXPERIENCE_BOTTLE
+      amount: 4
+      chance: 60
+    xp_bottle8:
+      type: EXPERIENCE_BOTTLE
+      amount: 8
+      chance: 40
+    xp_bottle12:
+      type: EXPERIENCE_BOTTLE
+      amount: 4
+      chance: 20
+    xp_bottle16:
+      type: EXPERIENCE_BOTTLE
+      amount: 8
+      chance: 10
+
+    snowball8:
+      type: SNOWBALL
+      amount: 8
+      chance: 60
+      name: §f☁ Alan Silgisi
+      lore:
+        - ''
+        - '§7Ne senin, ne onun.'
+        - '§7Soğukkanlı çözüm.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+    snowball16:
+      type: SNOWBALL
+      amount: 16
+      chance: 40
+      name: §f☁ Alan Silgisi
+      lore:
+        - ''
+        - '§7Ne senin, ne onun.'
+        - '§7Soğukkanlı çözüm.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true
+
+    egg4:
+      type: EGG
+      amount: 4
+      chance: 60
+      name: §x§F§A§8§0§3§3✦ Renk Topu
+      lore:
+        - ''
+        - '§7Bu yumurta boyacıdan kaçtı!'
+        - '§7At ve bölge senin renginle övünsün.'
+      enchants:
+        MENDING: 1
+      hide-enchants: true

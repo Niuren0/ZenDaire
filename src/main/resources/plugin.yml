@@ -1,0 +1,31 @@
+name: ZenDaire
+version: '1.0-SNAPSHOT'
+main: com.softepen.zenDaire.ZenDaire
+api-version: '1.21'
+authors: [ Niuren_ ]
+
+softdepend:
+  - PlaceholderAPI
+
+depend:
+  - FastAsyncWorldEdit
+  - LuckPerms
+  - Vault
+
+permissions:
+  zendaire.group.default:
+    default: true
+
+commands:
+  daire:
+  zendaire:
+  join:
+    aliases: [joinarena, arenakatıl, katıl]
+  leave:
+    aliases: [leavearena, arenadanayrıl, ayrıl, spawn]
+  shop:
+    aliases: [market]
+  support:
+    aliases: [destekle, destek, support]
+  teamchat:
+    aliases: [tc, ts, takımchat, takimchat, takimsohbet, takımsohbet]

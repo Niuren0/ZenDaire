@@ -1,0 +1,811 @@
+arenas:
+  Daire-1:
+    display-name: Daire 1
+    schematic: Daire
+    max-player: 8
+    item-amount: 1
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
+  Daire-2:
+    display-name: Daire 2
+    schematic: Daire
+    max-player: 8
+    item-amount: 2
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
+  Daire-3:
+    display-name: Daire 3
+    schematic: Daire
+    max-player: 8
+    item-amount: 3
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
+  Daire-4:
+    display-name: Daire 4
+    schematic: Daire
+    max-player: 16
+    item-amount: 4
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
+  Daire-5:
+    display-name: Daire 5
+    schematic: Daire
+    max-player: 16
+    item-amount: 5
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
+  Daire-6:
+    display-name: Daire 6
+    schematic: Daire
+    max-player: 16
+    item-amount: 6
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
+  Daire-7:
+    display-name: Daire 7
+    schematic: Daire
+    max-player: 32
+    item-amount: 7
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
+  Daire-8:
+    display-name: Daire 8
+    schematic: Daire
+    max-player: 32
+    item-amount: 8
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
+  Daire-9:
+    display-name: Daire 9
+    schematic: Daire
+    max-player: 32
+    item-amount: 9
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
+  Daire-10:
+    display-name: Daire 10
+    schematic: Daire
+    max-player: 48
+    item-amount: 4
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
+  Daire-11:
+    display-name: Daire 11
+    schematic: Daire
+    max-player: 48
+    item-amount: 5
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
+  Daire-12:
+    display-name: Daire 12
+    schematic: Daire
+    max-player: 48
+    item-amount: 6
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
+  Daire-13:
+    display-name: Daire 13
+    schematic: Daire
+    max-player: 64
+    item-amount: 7
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
+  Daire-14:
+    display-name: Daire 14
+    schematic: Daire
+    max-player: 64
+    item-amount: 8
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
+  Daire-15:
+    display-name: Daire 15
+    schematic: Daire
+    max-player: 64
+    item-amount: 9
+    teams:
+      red:
+        block: RED_CONCRETE
+        color: RED
+        name: '&cKırmızı'
+        spawn: -29, 79, -39, -22, 2
+        lobby: 0.6, 289, -15, 1, 1
+      blue:
+        block: LIGHT_BLUE_CONCRETE
+        color: BLUE
+        name: '&9Mavi'
+        spawn: -4, 79, -30, 62, 9
+        lobby: 0.5, 289, 15.5, -179, 1
+      yellow:
+        block: YELLOW_CONCRETE
+        color: YELLOW
+        name: '&eSarı'
+        spawn: -29, 79, -5, -152, 11
+        lobby: -14.8, 289, 0, -89, 3
+      green:
+        block: LIME_CONCRETE
+        color: GREEN
+        name: '&aYeşil'
+        spawn: -13, 79, -5, 152, 10
+        lobby: -15, 289, -14.8, -44, 3
+      orange:
+        block: ORANGE_CONCRETE
+        color: GOLD
+        name: '&6Turuncu'
+        spawn: -13, 79, -39, 27, 8
+        lobby: 16, 289, 16, 136, 3
+      gray:
+        block: LIGHT_GRAY_CONCRETE
+        color: GRAY
+        name: '&7Gri'
+        spawn: -4, 79, -14, 120, 12
+        lobby: 15, 289, -14.5, 4, 3
+      purple:
+        block: PURPLE_CONCRETE
+        color: DARK_PURPLE
+        name: '&5Mor'
+        spawn: -38, 79, -14, -117, 10
+        lobby: 16, 289, 0, 90, 3
+      pink:
+        block: PINK_CONCRETE
+        color: LIGHT_PURPLE
+        name: '&dPembe'
+        spawn: -38, 79, -30, -61, 11
+        lobby: -14.5, 289, 16, -136, 4
