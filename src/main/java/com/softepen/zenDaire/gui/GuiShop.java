@@ -6,6 +6,7 @@ import com.softepen.zenDaire.util.ColorUtil;
 import com.softepen.zenDaire.util.LangUtil;
 import fr.mrmicky.fastinv.FastInv;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
@@ -16,6 +17,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 public class GuiShop extends FastInv {
 
     private final ZenDaire main;
+    private final Sound menuClickSound = Sound.valueOf(ZenDaire.getInstance().getCacheManager().getSounds().get("MENU_CLICK"));
 
     public GuiShop() {
         super(
@@ -46,12 +48,16 @@ public class GuiShop extends FastInv {
         }
 
         for (ShopItem item : main.getShopManager().getAllItems().values()) {
-            setItem(item.getGuiSlot(), item.toGuiItem(), event -> handleItemClick(event, item));
+            setItem(item.getGuiSlot(), item.toGuiItem(), event -> {
+                handleItemClick(event, item);
+            });
         }
     }
 
     private void handleItemClick(InventoryClickEvent event, ShopItem shopItem) {
         if (!(event.getWhoClicked() instanceof Player player)) return;
+
+        player.playSound(player.getLocation(), menuClickSound, 1f, 1f);
         
         if (main.getEconomy() != null) {
             double balance = main.getEconomy().getBalance(player);

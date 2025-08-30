@@ -7,6 +7,7 @@ import com.softepen.zenDaire.util.ColorUtil;
 import com.softepen.zenDaire.util.LangUtil;
 import fr.mrmicky.fastinv.FastInv;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
@@ -18,6 +19,7 @@ public class GuiSupport extends FastInv {
 
     private final ZenDaire plugin;
     private final Player targetPlayer;
+    private final Sound menuClickSound = Sound.valueOf(ZenDaire.getInstance().getCacheManager().getSounds().get("MENU_CLICK"));
 
     public GuiSupport(Player targetPlayer) {
         super(
@@ -77,6 +79,9 @@ public class GuiSupport extends FastInv {
 
     private void handleItemClick(InventoryClickEvent event, ShopItem shopItem) {
         if (!(event.getWhoClicked() instanceof Player supporter)) return;
+
+        supporter.playSound(supporter.getLocation(), menuClickSound, 1f, 1f);
+
         double multiplier = ZenDaire.getInstance().getConfig().getDouble("support-price-multiplier", 2.0);
         double supportPrice = shopItem.getPrice() * multiplier;
 

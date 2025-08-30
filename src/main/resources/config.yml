@@ -38,6 +38,7 @@ sounds:
     phase-three: "ENTITY_PLAYER_LEVELUP"
     phase-final: "ENTITY_ENDER_DRAGON_GROWL"
   win: "UI_TOAST_CHALLENGE_COMPLETE"
+  menu-click: "UI_BUTTON_CLICK"
 
 jump-pad:
   enabled: true

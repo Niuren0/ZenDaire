@@ -10,6 +10,7 @@ import fr.mrmicky.fastinv.ItemBuilder;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
@@ -19,6 +20,8 @@ import org.bukkit.scheduler.BukkitRunnable;
 import java.util.*;
 
 public class GuiArenaSelect extends FastInv {
+
+    private final Sound menuClickSound = Sound.valueOf(ZenDaire.getInstance().getCacheManager().getSounds().get("MENU_CLICK"));
 
     public GuiArenaSelect() {
         super(
@@ -128,6 +131,9 @@ public class GuiArenaSelect extends FastInv {
 
                 setItem(slot, arenaItem, event -> {
                     if (event.getWhoClicked() instanceof Player player) {
+
+                        player.playSound(player.getLocation(), menuClickSound, 1f, 1f);
+
                         if (arena.getState() == GameState.PLAYING) {
                             player.teleport(arena.getMainLocation());
                             new BukkitRunnable() {
@@ -142,6 +148,7 @@ public class GuiArenaSelect extends FastInv {
                             if (arena.getCurrentPlayers() >= arena.getMaxPlayers()) {
                                 player.sendMessage(LangUtil.getMessage("arena.arena-full"));
                                 return;
+
                             }
                             player.teleport(new Location(arena.getWorld(), 0, 288, 0));
                             player.getInventory().addItem(ZenDaire.getInstance().getCacheManager().getTeamSelectItem());

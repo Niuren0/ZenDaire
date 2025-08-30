@@ -151,6 +151,7 @@ public class CacheManager {
         sounds.put("PHASE_THREE", config.getString("sounds.phase-change.phase-three", "ENTITY_PLAYER_LEVELUP"));
         sounds.put("FINAL_PHASE", config.getString("sounds.phase-change.phase-final", "ENTITY_ENDER_DRAGON_GROWL"));
         sounds.put("WIN", config.getString("sounds.win", "UI_TOAST_CHALLENGE_COMPLETE"));
+        sounds.put("MENU_CLICK", config.getString("sounds.menu-click", "UI_BUTTON_CLICK"));
     }
 
     public void loadShulkerBoxes(){
