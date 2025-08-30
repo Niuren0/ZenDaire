@@ -359,20 +359,14 @@ public class GameArena {
         for (String command : commands) {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command.replace("%player%", p.getName()));
         }
-        for (Player player : world.getPlayers()) {
-            player.playSound(player.getLocation(), Sound.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 1.0f);
-            player.sendMessage(LangUtil.getMessage("game.player-win-message").replace("%player%", p.getName()));
-        }
+
+        broadcastSound("win");
+        broadcastTitle(LangUtil.getMessage("game.player-win-title").replace("%player%", p.getName()), LangUtil.getMessage("game.player-win-subtitle").replace("%player%", p.getName()), 10, 120, 20);
+        broadcastMessage(LangUtil.getMessage("game.player-win-message").replace("%player%", p.getName()));
+
         ZenDaire.getInstance().getArenaManager().getPlayerArenaMap().remove(p.getUniqueId());
         ZenDaire.getInstance().getArenaManager().getPlayerTeamMap().remove(p.getUniqueId());
         p.getInventory().clear();
-
-        new BukkitRunnable(){
-            @Override
-            public void run() {
-                p.teleport(cacheManager.getLobbyLocation());
-            }
-        }.runTaskLater(ZenDaire.getInstance(), 40L);
     }
 
     public void broadcastMessage(String message) {

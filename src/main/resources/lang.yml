@@ -40,6 +40,8 @@ game:
   selecting-random-player: "%prefix% &aHer takımdan rastgele bir oyuncu seçiliyor..."
   player-win-message: "%prefix% &a%player% kazandı!"
   countdown-actionbar: "%prefix% &aOyun &e%countdown% &asaniye sonra başlayacak!"
+  player-win-title: "&d%player% &aOyunu Kazandı!"
+  player-win-subtitle: "&eSıradaki oyun başlıyor..."
 
 market:
   shop-disabled: "%prefix% &cMarket şu anda kullanılamıyor!"

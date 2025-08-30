@@ -268,7 +268,12 @@ public class ArenaManager {
             if(!arena.getAllPlayers().isEmpty() && arena.getAllPlayers().getFirst() != null) {
                 arena.winPlayer(arena.getAllPlayers().getFirst());
             }
-            arena.endGame();
+            new BukkitRunnable(){
+                @Override
+                public void run() {
+                    arena.endGame();
+                }
+            }.runTaskLater(ZenDaire.getInstance(), 160L);
         }
     }
 
