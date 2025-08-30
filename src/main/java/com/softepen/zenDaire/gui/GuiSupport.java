@@ -97,7 +97,7 @@ public class GuiSupport extends FastInv {
             GameArena supporterArena = plugin.getArenaManager().getPlayerArena(supporter);
             GameArena targetArena = plugin.getArenaManager().getPlayerArena(targetPlayer);
             
-            if (supporterArena == null || targetArena == null || !supporterArena.equals(targetArena)) {
+            if (supporterArena == null || !supporterArena.equals(targetArena)) {
                 supporter.sendMessage(LangUtil.getMessage("support.target-not-in-same-arena"));
                 return;
             }

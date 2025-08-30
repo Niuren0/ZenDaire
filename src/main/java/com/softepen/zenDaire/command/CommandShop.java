@@ -5,7 +5,6 @@ import com.softepen.zenDaire.gui.GuiShop;
 import com.softepen.zenDaire.manager.ArenaManager;
 import com.softepen.zenDaire.manager.CacheManager;
 import com.softepen.zenDaire.model.GameArena;
-import com.softepen.zenDaire.model.GamePhase;
 import com.softepen.zenDaire.model.GameState;
 import com.softepen.zenDaire.util.LangUtil;
 import org.bukkit.command.Command;

@@ -1,7 +1,6 @@
 package com.softepen.zenDaire.command;
 
 import com.softepen.zenDaire.ZenDaire;
-import com.softepen.zenDaire.manager.ShopManager;
 import com.softepen.zenDaire.model.GameArena;
 import com.softepen.zenDaire.model.GameState;
 import com.softepen.zenDaire.util.LangUtil;

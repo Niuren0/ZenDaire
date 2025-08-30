@@ -36,14 +36,6 @@ public class ColorUtil {
                 .collect(Collectors.toList());
     }
 
-    public static List<String> getColoredList(List<String> list, String replace, String replacement, String replace2, String replacement2) {
-        return list.stream()
-                .map(ColorUtil::hexColor)
-                .map(s -> s.replace(replace, replacement))
-                .map(s -> s.replace(replace2, replacement2))
-                .collect(Collectors.toList());
-    }
-
     public static List<String> getColoredList(List<String> list, String replace, String replacement, String replace2, String replacement2, String replace3, String replacement3) {
         return list.stream()
                 .map(ColorUtil::hexColor)

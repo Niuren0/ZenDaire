@@ -59,16 +59,6 @@ public abstract class NConfiguration extends YamlConfiguration {
         }
     }
 
-    public void saveConfigurationSilent() {
-        try {
-            configuration.save(file);
-
-        } catch (IOException exception) {
-            exception.printStackTrace();
-        }
-    }
-
-
     public void reloadConfiguration() {
         loadConfiguration();
         NLogger.info("| Configuration " + "'" + name + "'" + " reloaded successfully!");

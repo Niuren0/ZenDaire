@@ -10,7 +10,7 @@ import java.util.Map;
 public class GroupUtil {
 
     public static String getPlayerGroup(Player player, String section) {
-        String path = "";
+        String path;
 
         if (section.equals("win")) path = "player-win-commands";
         else if (section.equals("kill")) path = "player-kill-commands";
@@ -39,7 +39,7 @@ public class GroupUtil {
     }
 
     public static List<String> getGroupCommands(String group, String section) {
-        String path = "";
+        String path;
 
         if (section.equals("win")) path = "player-win-commands";
         else if (section.equals("kill")) path = "player-kill-commands";

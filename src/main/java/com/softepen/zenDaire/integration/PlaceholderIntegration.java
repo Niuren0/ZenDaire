@@ -77,7 +77,7 @@ public class PlaceholderIntegration extends PlaceholderExpansion {
                     if(gameTeam != null){
                         return gameTeam.getName();
                     } else return "-";
-                };
+                }
             }
 
             if(parts[0].equalsIgnoreCase("arena") && parts[1].equalsIgnoreCase("teamPlayers")) {
