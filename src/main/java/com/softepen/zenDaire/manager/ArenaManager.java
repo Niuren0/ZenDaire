@@ -327,7 +327,7 @@ public class ArenaManager {
             @Override
             public void run() {
                 for (Player player : arenaWorld.getPlayers()) {
-                    player.teleport(ZenDaire.getInstance().getCacheManager().getLobbyLocation());
+//                    player.teleport(ZenDaire.getInstance().getCacheManager().getLobbyLocation());
                     playerArenaMap.remove(player.getUniqueId());
                     playerTeamMap.remove(player.getUniqueId());
                 }
@@ -353,7 +353,7 @@ public class ArenaManager {
                 }
 
             }
-        }.runTaskLater(main, 40L);
+        }.runTaskLater(main, 10L);
 
     }
 
