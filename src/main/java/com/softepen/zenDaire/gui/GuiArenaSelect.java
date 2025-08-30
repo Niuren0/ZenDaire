@@ -150,7 +150,7 @@ public class GuiArenaSelect extends FastInv {
                                 return;
 
                             }
-                            player.teleport(new Location(arena.getWorld(), 0, 288, 0));
+                            player.teleport(new Location(arena.getWorld(), 0, 250, 0));
                             player.getInventory().addItem(ZenDaire.getInstance().getCacheManager().getTeamSelectItem());
                             ZenDaire.getInstance().getCacheManager().getTeamSelectCache().put(player.getUniqueId(), arena);
                             ZenDaire.getInstance().getArenaManager().joinArena(player, arena);

@@ -349,7 +349,7 @@ public class GameArena {
                 @Override
                 public void run() {
                     System.out.println(p.getName());
-                    p.teleport(new Location(world, 0, 288, 0));
+                    p.teleport(new Location(world, 0, 250, 0));
                     p.setGameMode(GameMode.SURVIVAL);
                     p.getInventory().addItem(ZenDaire.getInstance().getCacheManager().getTeamSelectItem());
                     ZenDaire.getInstance().getCacheManager().getTeamSelectCache().put(p.getUniqueId(), ZenDaire.getInstance().getArenaManager().getArenaById(id));

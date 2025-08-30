@@ -163,7 +163,7 @@ public class ArenaManager {
         if (bestArenaOptional.isPresent()) {
             GameArena bestArena = bestArenaOptional.get();
             playerArenaMap.put(player.getUniqueId(), bestArena);
-            player.teleport(new Location(bestArena.getWorld(), 0, 288, 0));
+            player.teleport(new Location(bestArena.getWorld(), 0, 250, 0));
             player.getInventory().addItem(ZenDaire.getInstance().getCacheManager().getTeamSelectItem());
             ZenDaire.getInstance().getCacheManager().getTeamSelectCache().put(player.getUniqueId(), bestArena);
         } else {
@@ -436,7 +436,7 @@ public class ArenaManager {
             Location pasteLocation = new Location(world, 0, 64, 0);
             SchematicUtil.paste(arena.getSchematicName(), pasteLocation);
 
-            SchematicUtil.paste(main.getConfig().getString("team-select-schematic"), pasteLocation.clone().add(0,224,0));
+            SchematicUtil.paste(main.getConfig().getString("team-select-schematic"), pasteLocation.clone().add(0,186,0));
 
             NLogger.info("Arena '" + arenaId + "' başarıyla yüklendi/yeniden yüklendi.");
             world.getWorldBorder().setSize(100);
