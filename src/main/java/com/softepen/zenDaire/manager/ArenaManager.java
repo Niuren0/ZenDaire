@@ -316,17 +316,18 @@ public class ArenaManager {
             return;
         }
         String arenaId = arena.getId();
+        World arenaWorld = arena.getWorld();
 
         new BukkitRunnable() {
             @Override
             public void run() {
-                for (Player player : arena.getWorld().getPlayers()) {
+                for (Player player : arenaWorld.getPlayers()) {
                     player.teleport(ZenDaire.getInstance().getCacheManager().getLobbyLocation());
                     playerArenaMap.remove(player.getUniqueId());
                     playerTeamMap.remove(player.getUniqueId());
                 }
 
-                for (Entity entity : arena.getWorld().getEntities()) {
+                for (Entity entity : arenaWorld.getEntities()) {
                     if (!(entity instanceof Player)) {
                         entity.remove();
                     }
