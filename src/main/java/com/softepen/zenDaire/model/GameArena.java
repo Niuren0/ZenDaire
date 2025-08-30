@@ -366,9 +366,13 @@ public class GameArena {
         ZenDaire.getInstance().getArenaManager().getPlayerArenaMap().remove(p.getUniqueId());
         ZenDaire.getInstance().getArenaManager().getPlayerTeamMap().remove(p.getUniqueId());
         p.getInventory().clear();
-        Bukkit.getScheduler().runTask(ZenDaire.getInstance(), () -> {
-            p.teleport(cacheManager.getLobbyLocation());
-        });
+
+        new BukkitRunnable(){
+            @Override
+            public void run() {
+                p.teleport(cacheManager.getLobbyLocation());
+            }
+        }.runTaskLater(ZenDaire.getInstance(), 40L);
     }
 
     public void broadcastMessage(String message) {
