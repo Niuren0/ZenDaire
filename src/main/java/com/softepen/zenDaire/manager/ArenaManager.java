@@ -13,6 +13,7 @@ import me.clip.placeholderapi.PlaceholderAPI;
 import org.bukkit.*;
 import org.bukkit.configuration.Configuration;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -323,6 +324,12 @@ public class ArenaManager {
                     player.teleport(ZenDaire.getInstance().getCacheManager().getLobbyLocation());
                     playerArenaMap.remove(player.getUniqueId());
                     playerTeamMap.remove(player.getUniqueId());
+                }
+
+                for (Entity entity : arena.getWorld().getEntities()) {
+                    if (!(entity instanceof Player)) {
+                        entity.remove();
+                    }
                 }
             }
         }.runTaskLater(main, 5L);
