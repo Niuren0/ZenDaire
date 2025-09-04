@@ -41,7 +41,6 @@ sounds:
   menu-click: "UI_BUTTON_CLICK"
 
 jump-pad:
-  enabled: true
   material: light_weighted_pressure_plate
   world: world
   sound: ENTITY_FIREWORK_ROCKET_LAUNCH

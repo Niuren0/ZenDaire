@@ -20,8 +20,6 @@ public class JumpPadListener implements Listener {
 
         Configuration config = ZenDaire.getInstance().getConfigurationManager().getMenuConfiguration().getConfiguration();
 
-        if (!config.getBoolean("jump-pad.enabled", true)) return;
-
         String worldName = config.getString("jump-pad.world", "world");
         if (!player.getWorld().getName().equalsIgnoreCase(worldName)) return;
 
