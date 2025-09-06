@@ -25,7 +25,7 @@ team:
   team-chat-disabled: "%prefix% &cTakım sohbeti kapatıldı."
   team-chat-enabled: "%prefix% &aTakım sohbeti açıldı."
   not-in-team: "%prefix% &cŞuan bir takımda değilsin!"
-  team-chat-format: "&7[%team% &6Takım Sohbeti&7] &8» &d%message%"
+  team-chat-format: "&7[%team% &6Takım Sohbeti&7] &d%player& &8» &6%message%"
 
 eliminated:
   eliminated: "%prefix% &cElendin."

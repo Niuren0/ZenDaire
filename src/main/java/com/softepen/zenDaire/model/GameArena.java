@@ -27,6 +27,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import static com.softepen.zenDaire.util.GroupUtil.*;
+import static com.softepen.zenDaire.util.SchematicUtil.clearArenaForDeathmatch;
 
 @Getter
 @Setter
@@ -108,6 +109,25 @@ public class GameArena {
                     countdownTime = 0;
                     this.cancel();
                     return;
+                }
+
+                if (countdownTime == 15) {
+                    for (Player player : world.getPlayers()) {
+                        if (player.getGameMode() != GameMode.SURVIVAL) {
+
+                            GameTeam plteam = ZenDaire.getInstance().getArenaManager().getPlayerTeam(player);
+
+                            player.setGameMode(GameMode.SURVIVAL);
+
+                            if (plteam == null) {
+                                if (!ZenDaire.getInstance().getArenaManager().isInArena(player)) {
+                                    player.teleport(ZenDaire.getInstance().getCacheManager().getLobbyLocation());
+                                } else player.teleport(new Location(world, 0, 250, 0));
+
+                            } else player.teleport(plteam.getLobbyLocation());
+
+                        }
+                    }
                 }
 
                 if (countdownTime <= 0) {
@@ -349,7 +369,7 @@ public class GameArena {
             new BukkitRunnable(){
                 @Override
                 public void run() {
-                    System.out.println(p.getName());
+                    System.out.println("Auto Start Arena: " + id);
                     p.teleport(new Location(world, 0, 250, 0));
                     p.setGameMode(GameMode.SURVIVAL);
                     if (p.getHealth() < 20.0) p.setHealth(20.0);
@@ -358,7 +378,7 @@ public class GameArena {
                     ZenDaire.getInstance().getCacheManager().getTeamSelectCache().put(p.getUniqueId(), ZenDaire.getInstance().getArenaManager().getArenaById(id));
                     ZenDaire.getInstance().getArenaManager().joinArena(p, ZenDaire.getInstance().getArenaManager().getArenaById(id));
                 }
-            }.runTaskLater(ZenDaire.getInstance(), 20L);
+            }.runTaskLater(ZenDaire.getInstance(), 40L);
         }
     }
 

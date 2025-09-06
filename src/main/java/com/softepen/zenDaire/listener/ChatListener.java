@@ -30,6 +30,7 @@ public class ChatListener implements Listener {
 
         String message = LangUtil.getMessage("team.team-chat-format")
                 .replace("%team%", team.getName())
+                .replace("%player%", player.getName())
                 .replace("%message%", event.getMessage());
 
         for (Player teamMember : team.getPlayers()) {
