@@ -366,20 +366,7 @@ public class GameArena {
             ZenDaire.getInstance().getArenaManager().getPlayerArenaMap().remove(p.getUniqueId());
             ZenDaire.getInstance().getArenaManager().getPlayerTeamMap().remove(p.getUniqueId());
             p.getInventory().clear();
-
-            new BukkitRunnable(){
-                @Override
-                public void run() {
-                    System.out.println("Auto Start Arena: " + id);
-                    p.teleport(new Location(world, 0, 250, 0));
-                    p.setGameMode(GameMode.SURVIVAL);
-                    if (p.getHealth() < 20.0) p.setHealth(20.0);
-                    if (p.getFoodLevel() < 20) p.setFoodLevel(20);
-                    p.getInventory().addItem(ZenDaire.getInstance().getCacheManager().getTeamSelectItem());
-                    ZenDaire.getInstance().getCacheManager().getTeamSelectCache().put(p.getUniqueId(), ZenDaire.getInstance().getArenaManager().getArenaById(id));
-                    ZenDaire.getInstance().getArenaManager().joinArena(p, ZenDaire.getInstance().getArenaManager().getArenaById(id));
-                }
-            }.runTaskLater(ZenDaire.getInstance(), 40L);
+            p.teleport(cacheManager.getLobbyLocation());
         }
     }
 
