@@ -18,6 +18,7 @@ import com.sk89q.worldedit.session.ClipboardHolder;
 import com.sk89q.worldedit.world.World;
 import com.sk89q.worldedit.world.block.BaseBlock;
 import com.sk89q.worldedit.world.block.BlockType;
+import com.sk89q.worldedit.world.block.BlockTypes;
 import org.bukkit.Location;
 
 import java.io.File;
@@ -94,4 +95,58 @@ public class SchematicUtil {
         }
     }
 
+    public static void clearArenaForDeathmatch(Location min, Location max) {
+        if (!min.getWorld().equals(max.getWorld())) {
+            throw new IllegalArgumentException("Minimum ve maksimum lokasyonlar farklı dünyalarda olamaz!");
+        }
+
+        World worldEditWorld = BukkitAdapter.adapt(min.getWorld());
+        BlockVector3 minVector = BukkitAdapter.asBlockVector(min);
+        BlockVector3 maxVector = BukkitAdapter.asBlockVector(max);
+        Region region = new CuboidRegion(worldEditWorld, minVector, maxVector);
+
+        Set<BlockType> fromSet = new HashSet<>();
+        fromSet.add(BlockTypes.STRIPPED_BIRCH_WOOD);
+        fromSet.add(BlockTypes.STRIPPED_BIRCH_LOG);
+        fromSet.add(BlockTypes.BIRCH_WOOD);
+        fromSet.add(BlockTypes.BIRCH_LOG);
+        fromSet.add(BlockTypes.BIRCH_PLANKS);
+        fromSet.add(BlockTypes.BIRCH_DOOR);
+        fromSet.add(BlockTypes.BIRCH_BUTTON);
+        fromSet.add(BlockTypes.BIRCH_SLAB);
+        fromSet.add(BlockTypes.BIRCH_STAIRS);
+        fromSet.add(BlockTypes.BIRCH_FENCE);
+        fromSet.add(BlockTypes.BIRCH_FENCE_GATE);
+        fromSet.add(BlockTypes.BIRCH_TRAPDOOR);
+        fromSet.add(BlockTypes.BIRCH_PRESSURE_PLATE);
+
+        fromSet.add(BlockTypes.STRIPPED_OAK_WOOD);
+        fromSet.add(BlockTypes.STRIPPED_OAK_LOG);
+        fromSet.add(BlockTypes.OAK_WOOD);
+        fromSet.add(BlockTypes.OAK_LOG);
+        fromSet.add(BlockTypes.OAK_PLANKS);
+        fromSet.add(BlockTypes.OAK_DOOR);
+        fromSet.add(BlockTypes.OAK_BUTTON);
+        fromSet.add(BlockTypes.OAK_SLAB);
+        fromSet.add(BlockTypes.OAK_STAIRS);
+        fromSet.add(BlockTypes.OAK_FENCE);
+        fromSet.add(BlockTypes.OAK_FENCE_GATE);
+        fromSet.add(BlockTypes.OAK_TRAPDOOR);
+        fromSet.add(BlockTypes.OAK_PRESSURE_PLATE);
+
+        fromSet.add(BlockTypes.CRAFTING_TABLE);
+        fromSet.add(BlockTypes.FURNACE);
+
+        fromSet.add(BlockTypes.COBBLESTONE);
+        fromSet.add(BlockTypes.COBBLESTONE_SLAB);
+        fromSet.add(BlockTypes.COBBLESTONE_STAIRS);
+        fromSet.add(BlockTypes.STONE);
+        fromSet.add(BlockTypes.STONE_SLAB);
+        fromSet.add(BlockTypes.STONE_STAIRS);
+        fromSet.add(BlockTypes.STONE_BRICKS);
+        fromSet.add(BlockTypes.STONE_BRICK_SLAB);
+        fromSet.add(BlockTypes.STONE_BRICK_STAIRS);
+
+        replaceBlocks(region, fromSet, BlockTypes.AIR);
+    }
 }

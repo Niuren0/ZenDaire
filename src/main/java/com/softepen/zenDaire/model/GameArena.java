@@ -308,6 +308,7 @@ public class GameArena {
                             for(GameTeam team : teams){
                                 SchematicUtil.replaceBlocksInArea(min, max, BlockTypes.get("minecraft:" + team.getTeamBlock().name().toLowerCase().replace("ı", "i")), BlockTypes.WHITE_CONCRETE);
                                 SchematicUtil.replaceBlocksInArea(min, max, BlockTypes.COBWEB, BlockTypes.WHITE_CONCRETE);
+                                clearArenaForDeathmatch(min, max);
                             }
 
                             announcePhaseChange();
