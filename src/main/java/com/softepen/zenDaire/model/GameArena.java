@@ -360,14 +360,19 @@ public class GameArena {
         cacheManager.getActiveArenas().remove(this);
         ZenDaire.getInstance().getArenaManager().getArenas().remove(id);
 
-        ZenDaire.getInstance().getArenaManager().cleanupAndRecreateArena(GameArena.this);
-
         for(Player p : world.getPlayers()){
             ZenDaire.getInstance().getArenaManager().getPlayerArenaMap().remove(p.getUniqueId());
             ZenDaire.getInstance().getArenaManager().getPlayerTeamMap().remove(p.getUniqueId());
             p.getInventory().clear();
             p.teleport(cacheManager.getLobbyLocation());
         }
+
+        new BukkitRunnable(){
+            @Override
+            public void run() {
+                ZenDaire.getInstance().getArenaManager().cleanupAndRecreateArena(GameArena.this);
+            }
+        }.runTaskLater(ZenDaire.getInstance(), 20L);
     }
 
     public void winPlayer(Player p) {

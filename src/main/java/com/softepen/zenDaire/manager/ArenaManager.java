@@ -353,7 +353,7 @@ public class ArenaManager {
                 }
 
             }
-        }.runTaskLater(main, 10L);
+        }.runTaskLater(main, 20L);
 
     }
 
