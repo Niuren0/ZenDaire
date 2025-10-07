@@ -18,6 +18,7 @@ permissions:
 
 commands:
   daire:
+    aliases: [Daire, DAİRE, d]
   zendaire:
   join:
     aliases: [joinarena, arenakatıl, katıl]
