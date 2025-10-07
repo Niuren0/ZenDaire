@@ -64,6 +64,7 @@
             <id>spigotmc-repo</id>
             <url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
         </repository>
+
         <repository>
             <id>sonatype</id>
             <url>https://oss.sonatype.org/content/groups/public/</url>
@@ -74,11 +75,11 @@
             <url>https://jitpack.io</url>
         </repository>
 
-        <!-- FAWE -->
         <repository>
             <id>papermc</id>
             <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
+
         <repository>
             <id>enginehub</id>
             <url>https://maven.enginehub.org/repo/</url>

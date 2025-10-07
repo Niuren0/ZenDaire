@@ -14,6 +14,9 @@ import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.ShulkerBox;
+import org.bukkit.boss.BarColor;
+import org.bukkit.boss.BarStyle;
+import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
@@ -49,6 +52,8 @@ public class GameArena {
     private BukkitTask phaseTask;
 
     private Location mainLocation;
+
+    private boolean preventPvp;
 
     CacheManager cacheManager = ZenDaire.getInstance().getCacheManager();
 
@@ -216,6 +221,40 @@ public class GameArena {
                 placeShulkers(phase);
             }
         }.runTaskLater(ZenDaire.getInstance(), 0L);
+
+
+        GameArena arena = this;
+        this.preventPvp = true;
+        int total = cacheManager.getPvpPreventDuration();
+        BossBar bar = Bukkit.createBossBar(LangUtil.getMessage("game.pvp-prevent-bossbar").replace("%time%", "" + total), BarColor.GREEN, BarStyle.SOLID);
+        for (Player p : this.world.getPlayers()) bar.addPlayer(p);
+        new BukkitRunnable() {
+            int t = total;
+            public void run() {
+                if (t <= 0) {
+                    bar.setTitle(LangUtil.getMessage("game.pvp-prevent-bossbar2"));
+                    bar.setColor(BarColor.RED);
+                    bar.setProgress(0);
+                    bar.removeAll();
+                    cancel();
+                    arena.preventPvp = false;
+
+                    return;
+                }
+
+                double progress = (double) t / total;
+                if (progress > 0.6) bar.setColor(BarColor.GREEN);
+                else if (progress > 0.3) bar.setColor(BarColor.YELLOW);
+                else bar.setColor(BarColor.RED);
+
+                bar.setTitle(LangUtil.getMessage("game.pvp-prevent-bossbar").replace("%time%", "" + t));
+                bar.setProgress(progress);
+                t--;
+            }
+        }.runTaskTimer(ZenDaire.getInstance(), 0L, 20L);
+
+
+
 
         // Phase Loot
         this.phaseTask = new BukkitRunnable(){

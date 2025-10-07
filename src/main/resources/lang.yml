@@ -42,6 +42,8 @@ game:
   countdown-actionbar: "%prefix% &aOyun &e%countdown% &asaniye sonra başlayacak!"
   player-win-title: "&d%player% &aOyunu Kazandı!"
   player-win-subtitle: "&eSıradaki oyun başlıyor..."
+  pvp-prevent-bossbar: "&ePvP'nin Açılmasına Son %time% Saniye"
+  pvp-prevent-bossbar2: "&cPvP Açıldı"
 
 market:
   shop-disabled: "%prefix% &cMarket şu anda kullanılamıyor!"

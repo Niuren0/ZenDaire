@@ -161,20 +161,38 @@ public class GameListener implements Listener {
     @EventHandler
     public void onPlace(BlockPlaceEvent e){
         Player player = e.getPlayer();
-
         if (!arenaManager.isInArena(player)) return;
 
         GameArena arena = arenaManager.getPlayerGame(player);
-
         if (arena.getState() != GameState.PLAYING) return;
+
+        Block block = e.getBlockPlaced();
+        Material type = block.getType();
 
         Configuration config = ZenDaire.getInstance().getConfig();
         int minY = config.getInt("block-events.place.min-y");
         int maxY = config.getInt("block-events.place.max-y");
+        List<String> blacklistName = config.getStringList("block-events.place.blacklist-name");
+        List<String> blacklistType = config.getStringList("block-events.place.blacklist-type");
 
         int blockY = e.getBlock().getY();
 
-        if (blockY > maxY || blockY < minY) e.setCancelled(true);
+        if (blockY > maxY || blockY < minY) {
+            e.setCancelled(true);
+            return;
+        }
+
+        if (blacklistName.contains(type.name())) {
+            e.setCancelled(true);
+            return;
+        }
+
+        for (String typePart : blacklistType) {
+            if (type.name().endsWith("_" + typePart) || type.name().equals(typePart)) {
+                e.setCancelled(true);
+                return;
+            }
+        }
     }
 
     @EventHandler
@@ -243,6 +261,10 @@ public class GameListener implements Listener {
         if(!arenaManager.isInArena(attacker) || !arenaManager.isInArena(victim)) return;
 
         GameArena arena = arenaManager.getPlayerGame(attacker);
+        if (arena.isPreventPvp()) {
+            e.setCancelled(true);
+            return;
+        }
 
         if(arena.getState() == GameState.WAITING) e.setCancelled(true);
         if(arena.getPhase() == GamePhase.NO_PHASE) e.setCancelled(true);
@@ -264,6 +286,12 @@ public class GameListener implements Listener {
     @EventHandler
     public void onPush(EntityDamageByEntityEvent event) {
         if (!(event.getEntity() instanceof Player target)) return;
+
+        GameArena arena = arenaManager.getArenaById(target.getWorld().getName());
+        if (arena != null && arena.isPreventPvp()) {
+            event.setCancelled(true);
+            return;
+        }
 
         Player attacker = null;
 
@@ -287,6 +315,12 @@ public class GameListener implements Listener {
     @EventHandler
     public void onArrowHit(EntityDamageByEntityEvent event) {
         if (!(event.getEntity() instanceof Player victim)) return;
+
+        GameArena arena = arenaManager.getArenaById(victim.getWorld().getName());
+        if (arena != null && arena.isPreventPvp()) {
+            event.setCancelled(true);
+            return;
+        }
 
         if (event.getDamager() instanceof Projectile projectile) {
             if (projectile.getShooter() instanceof Player shooter) {

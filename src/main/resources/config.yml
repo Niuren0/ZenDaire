@@ -52,6 +52,9 @@ block-events:
   place:
     min-y: 69
     max-y: 76
+    blacklist-name: []
+    blacklist-type:
+      - candle
   interact:
     min-y: 69
     max-y: 76
@@ -76,6 +79,7 @@ shulker-colors:
 
 shulker-duration: 40
 starting-duration: 30
+pvp-prevent-duration: 30
 
 player-duration:
   # Toplam tur süresi 60 saniye ise

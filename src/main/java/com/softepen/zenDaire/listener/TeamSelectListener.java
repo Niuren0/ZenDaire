@@ -4,6 +4,7 @@ import com.softepen.zenDaire.ZenDaire;
 import com.softepen.zenDaire.gui.GuiTeamSelect;
 import com.softepen.zenDaire.manager.ArenaManager;
 import com.softepen.zenDaire.manager.CacheManager;
+import com.softepen.zenDaire.model.GameArena;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -30,6 +31,13 @@ public class TeamSelectListener implements Listener {
     @EventHandler
     public void onDamage(EntityDamageByEntityEvent e){
         if(e.getDamager() instanceof Player attacker){
+
+            GameArena arena = arenaManager.getArenaById(attacker.getWorld().getName());
+            if (arena != null && arena.isPreventPvp()) {
+                e.setCancelled(true);
+                return;
+            }
+
             if(e.getEntity() instanceof Player victim){
                 if(cacheManager.getTeamSelectCache().containsKey(attacker.getUniqueId()) && cacheManager.getTeamSelectCache().containsKey(victim.getUniqueId())) {
                     e.setCancelled(true);

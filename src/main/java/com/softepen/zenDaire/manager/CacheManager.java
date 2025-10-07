@@ -69,6 +69,9 @@ public class CacheManager {
     private int startingDuration;
 
     @Getter
+    private int pvpPreventDuration;
+
+    @Getter
     private HashMap<GamePhase, Material> shulkerBlockTypes = new HashMap<>();
 
     @Getter
@@ -140,6 +143,7 @@ public class CacheManager {
         allPlayersDelay = config.getInt("player-duration.all-players", 15);
         shulkerDuration = config.getInt("shulker-duration", 30);
         startingDuration = config.getInt("starting-duration", 30);
+        pvpPreventDuration = config.getInt("pvp-prevent-duration", 8);
     }
 
     public void loadSounds(){
